@@ -30,7 +30,7 @@ This first complete working demo provides a frictionless, mobile-optimized exper
   - Comprehensive reports, class performance breakdown, date trends, and CSV exports.
 - **Teacher Role**:
   - Personalized educator dashboard showing assigned batches.
-  - Strict security isolation: teachers can **only** access and record attendance for classes assigned to them.
+  - The demo restricts teacher views and attendance actions to assigned classes; client-side checks alone do not secure production data.
   - Roster view with guardian contact information.
 
 ### 2. High-Performance Attendance Taker
@@ -70,7 +70,7 @@ This first complete working demo provides a frictionless, mobile-optimized exper
 
 ## 🔐 System Accounts
 
-Sign in with the standard credentials below:
+The accounts below are for the local demo mode when Supabase is not configured. They are public demo credentials, not production authentication. When Supabase is configured, sign in with a provisioned Supabase account; a failed Supabase sign-in does not fall back to these demo accounts.
 
 | Role | Email | Password | Assigned Class |
 | :--- | :--- | :--- | :--- |
@@ -80,7 +80,6 @@ Sign in with the standard credentials below:
 | **Teacher (Anita Sharma)** | `anita.sharma@aksharpaaul.org` | `teacher123` | 5-A |
 | **Teacher (Suresh Pawar)** | `suresh.pawar@aksharpaaul.org` | `teacher123` | 7-A |
 
-*(Note: Legacy aliases like `admin@aksharconnect.demo` / `admin123` and `riya@aksharconnect.demo` / `teacher123` also work seamlessly).*
 
 ---
 
