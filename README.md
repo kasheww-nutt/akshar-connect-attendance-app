@@ -3,7 +3,7 @@
 
 ![Akshar Connect](https://img.shields.io/badge/Akshar-Connect-teal.svg)
 ![React](https://img.shields.io/badge/React-19-blue.svg)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-blue.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-blue.svg)
 ![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-3.4-teal.svg)
 ![Vite](https://img.shields.io/badge/Vite-8-purple.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
@@ -208,7 +208,7 @@ When cutover is initiated:
 ## 🛠️ Local Development Setup
 
 ### Prerequisites
-- Node.js (v18+)
+- Node.js 20.19+ or 22.12+ (required by the installed Vite version)
 - npm
 
 ### 1. Install dependencies
@@ -222,10 +222,13 @@ npm run dev
 ```
 Open your browser at `http://localhost:5173`.
 
-### 3. Build for production
+### 3. Verify and build
 ```bash
+npm run test:security
 npm run build
 ```
+
+The security script exercises the local demo access rules; a passing run does not replace server-side authorization testing against a configured Supabase deployment.
 
 ---
 
