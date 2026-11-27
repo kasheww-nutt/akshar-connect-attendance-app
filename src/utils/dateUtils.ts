@@ -8,29 +8,22 @@ export function getTodayDateString(): string {
 
 export function formatDateDisplay(dateStr: string): string {
   if (!dateStr) return '';
-  try {
-    const parts = dateStr.split('-');
-    if (parts.length === 3) {
-      const year = parts[0];
-      const monthIndex = parseInt(parts[1], 10) - 1;
-      const day = parseInt(parts[2], 10);
-      const date = new Date(parseInt(year, 10), monthIndex, day);
-      return date.toLocaleDateString('en-IN', {
-        day: 'numeric',
-        month: 'short',
-        year: 'numeric'
-      });
-    }
-    return dateStr;
-  } catch (e) {
-    return dateStr;
-  }
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+  if (!match) return dateStr;
+  const [, yearText, monthText, dayText] = match;
+  const year = Number(yearText), month = Number(monthText), day = Number(dayText);
+  const date = new Date(0);
+  date.setHours(0, 0, 0, 0);
+  date.setFullYear(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return dateStr;
+  return date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 export function formatDateTimeDisplay(isoString: string): string {
   if (!isoString) return '';
   try {
     const d = new Date(isoString);
+    if (Number.isNaN(d.getTime())) return isoString;
     return d.toLocaleString('en-IN', {
       day: 'numeric',
       month: 'short',
