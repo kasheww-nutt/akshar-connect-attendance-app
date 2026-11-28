@@ -11,6 +11,14 @@ export interface CsvExportRow {
   notes?: string;
 }
 
+export function escapeCsvCell(value: unknown): string {
+  if (value === null || value === undefined) return '""';
+  let text = String(value);
+  // Spreadsheet applications may treat formulas preceded by whitespace as executable.
+  if (/^[\t\r]/.test(text) || /^[\t\r\n ]*[=+\-@]/.test(text)) text = `'${text}`;
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
 export function exportAttendanceToCsv(filename: string, rows: CsvExportRow[]): void {
   const headers = [
     'Date',
@@ -25,26 +33,20 @@ export function exportAttendanceToCsv(filename: string, rows: CsvExportRow[]): v
     'Notes'
   ];
 
-  const escapeCell = (val: any): string => {
-    if (val === null || val === undefined) return '""';
-    let str = String(val);
-    if (/^[=+\-@\t\r]/.test(str)) str = `'${str}`;
-    return `"${str.replace(/"/g, '""')}"`;
-  };
 
   const csvRows = [
     headers.join(','),
     ...rows.map(row => [
-      escapeCell(row.date),
-      escapeCell(row.className),
-      escapeCell(row.learningCenter),
-      escapeCell(row.studentName),
-      escapeCell(row.rollNumber),
-      escapeCell(row.gender),
-      escapeCell(row.status.toUpperCase()),
-      escapeCell(row.markedBy),
-      escapeCell(row.lastUpdated),
-      escapeCell(row.notes || '')
+      escapeCsvCell(row.date),
+      escapeCsvCell(row.className),
+      escapeCsvCell(row.learningCenter),
+      escapeCsvCell(row.studentName),
+      escapeCsvCell(row.rollNumber),
+      escapeCsvCell(row.gender),
+      escapeCsvCell(row.status.toUpperCase()),
+      escapeCsvCell(row.markedBy),
+      escapeCsvCell(row.lastUpdated),
+      escapeCsvCell(row.notes || '')
     ].join(','))
   ];
 
