@@ -181,8 +181,10 @@ class AuthService {
           return fallbackUser;
         }
       } catch (authErr) {
-        console.warn('Supabase Auth error, checking fallback accounts:', authErr);
+        console.warn('Supabase authentication failed:', authErr);
       }
+      // Never fall back to hard-coded demo credentials when a real backend is configured.
+      throw new Error('Sign-in failed. Check your credentials and connection, then try again.');
     }
 
     // 2. Fallback to local accounts when Supabase credentials are not present
