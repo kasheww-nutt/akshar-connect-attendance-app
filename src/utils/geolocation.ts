@@ -13,12 +13,16 @@ export function getCurrentLocation(timeoutMs = 15000): Promise<GeoFix> {
       return;
     }
     navigator.geolocation.getCurrentPosition(
-      pos =>
-        resolve({
-          latitude: pos.coords.latitude,
-          longitude: pos.coords.longitude,
-          accuracy: pos.coords.accuracy
-        }),
+      pos => {
+        const { latitude, longitude, accuracy } = pos.coords;
+        if (!Number.isFinite(latitude) || Math.abs(latitude) > 90 ||
+            !Number.isFinite(longitude) || Math.abs(longitude) > 180 ||
+            !Number.isFinite(accuracy) || accuracy < 0) {
+          reject(new LocationError('The device returned an invalid location. Please try again.'));
+          return;
+        }
+        resolve({ latitude, longitude, accuracy });
+      },
       err => {
         const message =
           err.code === err.PERMISSION_DENIED
